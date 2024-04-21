@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Modules\User\Http\Controllers;
 
-use App\Http\Requests\StoreUserRequest;
-use App\Http\Requests\UpdateUserRequest;
-use App\Models\User;
+use App\Http\Controllers\Controller;
+use App\Modules\User\Http\Requests\StoreUserRequest;
+use App\Modules\User\Http\Requests\UpdateUserRequest;
+use App\Modules\User\Models\User;
 use Illuminate\Http\JsonResponse;
 
 class UserController extends Controller

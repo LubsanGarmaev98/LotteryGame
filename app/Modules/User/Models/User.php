@@ -1,19 +1,33 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\User\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Events\CreatedUser;
+use App\Models\LotteryGameMatch;
+use App\Models\LotteryGameMatchUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
+/**
+ * @property string first_name
+ * @property string last_name
+ * @property string email
+ * @property boolean is_admin
+ * @property int points
+ * @property string password
+ *
+ * @property LotteryGameMatchUser lotteryGameMatchUser
+ * @property LotteryGameMatch lotteryGameMatch
+ *
+ */
 class User extends Authenticatable implements JWTSubject
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     protected $attributes = [
         'is_admin' => false
@@ -51,12 +65,12 @@ class User extends Authenticatable implements JWTSubject
         return $this->getKey();
     }
 
-    public function getJWTCustomClaims()
+    public function getJWTCustomClaims(): array
     {
         return [];
     }
 
-    public function isAdmin():bool
+    public function isAdmin(): bool
     {
         return $this->is_admin;
     }

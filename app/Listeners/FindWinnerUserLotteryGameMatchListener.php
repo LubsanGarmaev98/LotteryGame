@@ -3,11 +3,8 @@
 namespace App\Listeners;
 
 use App\Events\BeforeUpdateLotteryGameMatch;
-use App\Models\LotteryGameMatch;
 use App\Models\LotteryGameMatchUser;
-use App\Models\User;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
+use App\Modules\User\Models\User;
 
 class FindWinnerUserLotteryGameMatchListener
 {

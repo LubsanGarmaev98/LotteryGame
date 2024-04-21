@@ -6,7 +6,7 @@ namespace Database\Seeders;
 use App\Models\LotteryGame;
 use App\Models\LotteryGameMatch;
 use App\Models\LotteryGameMatchUser;
-use App\Models\User;
+use App\Modules\User\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder

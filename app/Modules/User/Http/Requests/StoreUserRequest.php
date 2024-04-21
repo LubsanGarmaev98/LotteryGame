@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Modules\User\Http\Requests;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
-class UpdateUserRequest extends FormRequest
+class StoreUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -26,11 +26,8 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name'    => ['nullable', 'string'],
-            'last_name'     => ['nullable', 'string'],
-            'email'         => ['nullable', 'string', 'email'],
-            'password'      => ['nullable', 'min:4', 'max:20'],
-            'admin'         => ['nullable', 'bool']
+            'email'     => ['required', 'string', 'email', 'unique:users'],
+            'password'  => ['required', 'min:4', 'max:20']
         ];
     }
 
@@ -41,5 +38,14 @@ class UpdateUserRequest extends FormRequest
             'message'   => 'Validation errors',
             'data'      => $validator->errors()
         ]));
+    }
+
+    public function messages(): array
+    {
+        return [
+            'email.required'    => 'Email is required',
+            'password.required' => 'Password is required',
+            'email.unique'      => 'The user with the specified email address is already registered'
+        ];
     }
 }

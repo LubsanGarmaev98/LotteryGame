@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\LotteryGameMatch;
-use App\Models\User;
+use App\Modules\User\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
