@@ -23,9 +23,9 @@ abstract class AbstractRoutes extends RouteServiceProvider
         });
     }
 
-    abstract protected function getModuleMiddleware(): array;
+    abstract protected function getModulePrefix(): string;
 
     abstract protected function registerRoutes(): void;
 
-    abstract protected function getModulePrefix(): string;
+    abstract protected function getModuleMiddleware(): array;
 }

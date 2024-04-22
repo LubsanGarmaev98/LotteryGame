@@ -16,6 +16,7 @@ class RegistrationController
 
     public function __invoke(RegistrationRequest $request): JsonResponse
     {
+        dd('wefwefwe');
         return response()->json([
             'data' => $this->userService->create($request->getDTO())
         ]);

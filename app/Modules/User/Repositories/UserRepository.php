@@ -20,15 +20,11 @@ class UserRepository implements UserRepositoryInterface
 
     public function update(UpdateDTO $DTO): bool
     {
-        try {
-            return User::query()->find($DTO->getUserId())
-                ->update([
-                    'first_name' => $DTO->getFirstName(),
-                    'last_name'  => $DTO->getLastName(),
-                ]);
-        } catch (\Throwable $exception) {
-            dump($exception->getMessage());
-        }
+        return User::query()->find($DTO->getUserId())
+            ->update([
+                'first_name' => $DTO->getFirstName(),
+                'last_name'  => $DTO->getLastName(),
+            ]);
     }
 
     public function getAll(): Collection

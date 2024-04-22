@@ -18,8 +18,8 @@ class Routes extends AbstractRoutes
 
     public function registerRoutes(): void
     {
-        Route::middleware('quest')->post('/registrations', RegistrationController::class)
-            ->withoutMiddleware('jwt.auth');
+        Route::post('/registrations', RegistrationController::class)
+            ->middleware('guest')->withoutMiddleware('jwt.auth');
 
         //TODO вывести информацию о пользователе, использовать ресурсы
 
