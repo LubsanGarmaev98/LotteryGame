@@ -3,11 +3,9 @@
 namespace App\Listeners;
 
 use App\Events\BeforeLotteryGameUserSaved;
-use App\Models\LotteryGame;
-use App\Models\LotteryGameMatch;
-use App\Models\LotteryGameMatchUser;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
+use App\Modules\LotteryGame\Models\LotteryGame;
+use App\Modules\LotteryGame\Models\LotteryGameMatch;
+use App\Modules\LotteryGame\Models\LotteryGameMatchUser;
 
 class GamerCountCheckListener
 {

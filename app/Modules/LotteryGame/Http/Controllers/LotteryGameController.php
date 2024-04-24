@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Modules\LotteryGame\Http\Controllers;
 
-use App\Models\LotteryGame;
+use App\Http\Controllers\Controller;
+use App\Modules\LotteryGame\Models\LotteryGame;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 class LotteryGameController extends Controller

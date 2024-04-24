@@ -27,8 +27,6 @@ class Routes extends AbstractRoutes
 
     protected function getModuleMiddleware(): array
     {
-        return [
-
-        ];
+        return [];
     }
 }

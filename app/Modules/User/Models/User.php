@@ -3,8 +3,8 @@
 namespace App\Modules\User\Models;
 
 use App\Events\CreatedUser;
-use App\Models\LotteryGameMatch;
-use App\Models\LotteryGameMatchUser;
+use App\Modules\LotteryGame\Models\LotteryGameMatch;
+use App\Modules\LotteryGame\Models\LotteryGameMatchUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;

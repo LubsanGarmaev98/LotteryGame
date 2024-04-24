@@ -1,10 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\LotteryGameController;
-use App\Http\Controllers\LotteryGameMatchController;
 use App\Http\Controllers\LotteryGameMatchUserController;
-use App\Modules\User\Http\Controllers\UserController;
+use App\Modules\LotteryGame\Http\Controllers\LotteryGameController;
+use App\Modules\LotteryGame\Http\Controllers\LotteryGameMatch\LotteryGameMatchController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,23 +17,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-//Route::middleware('guest')->post('/users/register', [UserController::class, 'store']);
-
-//Route::group([
-//    'middleware' => 'api',
-//], function ($router) {
-//    Route::post('login', [AuthController::class, 'login']);
-//    Route::post('logout', [AuthController::class, 'logout']);
-//    Route::post('refresh', [AuthController::class, 'refresh']);
-//    Route::post('me', [AuthController::class, 'me']);
-//});
-
 Route::group([
     'middleware' => 'jwt.auth',
 ], function ($router) {
-//    Route::put('/users/{id}', [UserController::class, 'update']);
-//    Route::delete('/users/{id}', [UserController::class, 'delete']);
-//    Route::middleware('isAdmin')->get('/users', [UserController::class, 'showAllUsers']);
 
     Route::middleware('isAdmin')->post('/lottery_game_matches', [LotteryGameMatchController::class, 'store']);
     Route::middleware('isAdmin')->put('/lottery_game_matches/{id}', [LotteryGameMatchController::class, 'update']);

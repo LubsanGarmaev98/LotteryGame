@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\LotteryGame;
+use App\Modules\LotteryGame\Models\LotteryGame;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\LotteryGameMatch>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Modules\LotteryGame\Models\LotteryGameMatch>
  */
 class LotteryGameMatchFactory extends Factory
 {

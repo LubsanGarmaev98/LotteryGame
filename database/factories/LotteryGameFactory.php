@@ -5,7 +5,7 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\LotteryGame>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Modules\LotteryGame\Models\LotteryGame>
  */
 class LotteryGameFactory extends Factory
 {

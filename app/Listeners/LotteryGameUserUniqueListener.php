@@ -3,11 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\BeforeLotteryGameUserSaved;
-use App\Models\LotteryGameMatchUser;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
-use Ramsey\Uuid\Exception\TimeSourceException;
-use Ramsey\Uuid\Exception\UnableToBuildUuidException;
+use App\Modules\LotteryGame\Models\LotteryGameMatchUser;
 
 class LotteryGameUserUniqueListener
 {

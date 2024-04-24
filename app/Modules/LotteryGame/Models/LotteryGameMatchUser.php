@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Modules\LotteryGame\Models;
 
 use App\Events\BeforeLotteryGameUserSaved;
 use App\Modules\User\Models\User;

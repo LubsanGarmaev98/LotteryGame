@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Modules\LotteryGame\Http\Controllers\LotteryGameMatchUser;
 
-use App\Http\Requests\StoreLotteryGameMatchUserRequest;
-use App\Models\LotteryGameMatch;
-use App\Models\LotteryGameMatchUser;
+use App\Http\Controllers\Controller;
+use App\Modules\LotteryGame\Http\Requests\StoreLotteryGameMatchUserRequest;
+use App\Modules\LotteryGame\Models\LotteryGameMatch;
+use App\Modules\LotteryGame\Models\LotteryGameMatchUser;
 use Illuminate\Http\JsonResponse;
 
 class LotteryGameMatchUserController extends Controller

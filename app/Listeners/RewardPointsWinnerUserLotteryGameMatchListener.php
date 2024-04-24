@@ -3,7 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\AfterUpdatedLotteryGameMatch;
-use App\Models\LotteryGame;
+use App\Modules\LotteryGame\Models\LotteryGame;
 use App\Modules\User\Models\User;
 
 class RewardPointsWinnerUserLotteryGameMatchListener

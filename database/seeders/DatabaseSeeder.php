@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Models\LotteryGame;
-use App\Models\LotteryGameMatch;
-use App\Models\LotteryGameMatchUser;
+use App\Modules\LotteryGame\Models\LotteryGame;
+use App\Modules\LotteryGame\Models\LotteryGameMatch;
+use App\Modules\LotteryGame\Models\LotteryGameMatchUser;
 use App\Modules\User\Models\User;
 use Illuminate\Database\Seeder;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Modules\LotteryGame\Http\Requests;
 
 use Carbon\Carbon;
 use Illuminate\Contracts\Validation\Validator;
