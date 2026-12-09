@@ -1,14 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\LotteryGameMatch;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\LotteryGameMatchUser>
- */
 class LotteryGameMatchUserFactory extends Factory
 {
     /**
@@ -16,11 +15,11 @@ class LotteryGameMatchUserFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition()
+    public function definition(): array
     {
         return [
-            'user_id' => User::get()->random()->id,
-            'lottery_game_match_id' => LotteryGameMatch::get()->random()->id
+            'user_id' => User::query()->get()->random()->first()->getId(),
+            'lottery_game_match_id' => LotteryGameMatch::query()->get()->random()->first()->getId(),
         ];
     }
 }

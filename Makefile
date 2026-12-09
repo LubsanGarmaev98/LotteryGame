@@ -1,23 +1,32 @@
-.PHONY: dev-build
-dev-build:
+CONTAINER_NAME=php-fpm
+
+.PHONY: build
+build:
 	docker-compose build
 
-.PHONY: dev-up
-dev-up:
+.PHONY: up
+up:
 	docker-compose up -d
 
-.PHONY: dev-down
-dev-down:
+.PHONY: down
+down:
 	docker-compose down
 
-.PHONY: dev-ps
-dev-ps:
+.PHONY: ps
+ps:
 	docker-compose ps
 
-.PHONY: dev-bash-php-fpm
+.PHONY: bash
 bash:
-	docker-compose exec php-fpm bash
+	docker-compose exec -it $(CONTAINER_NAME) bash
 
-.PHONY: down-build-up
-down-build-up:
+.PHONY: migrate
+migrate:
+	docker compose exec $(CONTAINER_NAME) php artisan migrate
+
+rabbitmq-consume:
+	docker compose exec -it $(CONTAINER_NAME) php artisan rabbitmq:consume
+
+.PHONY: restart
+restart:
 	docker-compose down && docker-compose build && docker-compose up -d

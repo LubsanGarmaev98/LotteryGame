@@ -5,10 +5,11 @@
     "keywords": ["framework", "laravel"],
     "license": "MIT",
     "require": {
-        "php": "^8.0.2",
+        "php": "^8.4",
+        "ext-bcmath": "*",
         "ext-pdo": "*",
         "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "9.41",
+        "laravel/framework": "^9.41",
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
         "lcobucci/jwt": "^4.3",
@@ -16,6 +17,7 @@
         "vladimir-yuldashev/laravel-queue-rabbitmq": "^13.0"
     },
     "require-dev": {
+        "barryvdh/laravel-ide-helper": "^2.12",
         "fakerphp/faker": "^1.9.1",
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.0.1",

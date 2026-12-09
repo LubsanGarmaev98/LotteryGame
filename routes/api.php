@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LotteryGameController;
 use App\Http\Controllers\LotteryGameMatchController;
@@ -34,13 +36,13 @@ Route::group([
 ], function ($router) {
     Route::put('/users/{id}', [UserController::class, 'update']);
     Route::delete('/users/{id}', [UserController::class, 'delete']);
-    Route::middleware('isAdmin')->get('/users', [UserController::class, 'showAllUsers']);
 
-    Route::middleware('isAdmin')->post('/lottery_game_matches', [LotteryGameMatchController::class, 'store']);
-    Route::middleware('isAdmin')->put('/lottery_game_matches/{id}', [LotteryGameMatchController::class, 'update']);
+    Route::middleware('isAdmin')->get('/users', [UserController::class, 'showAllUsers']);
+    Route::middleware('isAdmin')->post('/lottery-game-matches', [LotteryGameMatchController::class, 'store']);
+    Route::middleware('isAdmin')->put('/lottery-game-matches/{id}', [LotteryGameMatchController::class, 'update']);
 
     Route::post('/lottery_game_match_users', [LotteryGameMatchUserController::class, 'store']);
 });
 
-Route::get('/lottery_games', [LotteryGameController::class, 'showAll']);
-Route::get('/lottery_game_matches', [LotteryGameController::class, 'showById']);
+Route::get('/lottery-games', [LotteryGameController::class, 'showAll']);
+Route::get('/lottery-game-matches/{id}', [LotteryGameController::class, 'showById']);

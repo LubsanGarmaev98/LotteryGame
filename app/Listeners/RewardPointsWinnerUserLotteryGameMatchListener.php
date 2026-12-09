@@ -1,39 +1,48 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners;
 
+use App\Enums\TransactionType;
 use App\Events\AfterUpdatedLotteryGameMatch;
-use App\Events\BeforeUpdateLotteryGameMatch;
 use App\Models\LotteryGame;
 use App\Models\User;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
+use App\Services\BalanceService;
+use Exception;
+use Psr\Log\LoggerInterface;
 
-class RewardPointsWinnerUserLotteryGameMatchListener
+readonly class RewardPointsWinnerUserLotteryGameMatchListener
 {
-    /**
-     * Create the event listener.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        //
+    public function __construct(
+        private BalanceService $balanceService,
+        private LoggerInterface $logger,
+    ) {
     }
 
-    /**
-     * Handle the event.
-     *
-     * @param  \App\Events\AfterUpdatedLotteryGameMatch  $event
-     * @return void
-     */
-    public function handle(AfterUpdatedLotteryGameMatch $event)
+    public function handle(AfterUpdatedLotteryGameMatch $event): void
     {
-        $lotteryGame = LotteryGame::find($event->lotteryGameMatch->game_id);
-        $points = $lotteryGame->reward_points;
+        $lotteryGame = LotteryGame::query()->find($event->lotteryGameMatch->getGameId());
+        $amountPoint = (string)$lotteryGame->getRewardPoint();
 
-        $user = User::find($event->lotteryGameMatch->winner_id);
-        $user->points += $points;
-        $user->save();
+        $userId = $event->lotteryGameMatch->getWinnerId();
+        if ($userId === null) {
+            return;
+        }
+
+        $user = User::query()->find($userId);
+
+        try {
+            $this->balanceService->deposit(
+                userId: $user->getId(),
+                amount: $amountPoint,
+                type: TransactionType::REWARD,
+                reference: $lotteryGame,
+            );
+        } catch (Exception $e) {
+            $this->logger->error($e->getMessage());
+
+            return;
+        }
     }
 }

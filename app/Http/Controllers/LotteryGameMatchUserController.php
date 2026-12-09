@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreLotteryGameMatchUserRequest;
@@ -23,13 +25,13 @@ class LotteryGameMatchUserController extends Controller
         $lotteryGameMatch = LotteryGameMatch::query()->find($params['LotteryGameMatchId']);
         if (empty($lotteryGameMatch)) {
             return response()->json([
-                'error' => 'Указанного матча не существует!'
+                'error' => 'Указанного матча не существует!',
             ]);
         }
 
         $lotteryGameMatchUser = LotteryGameMatchUser::query()->create([
             'user_id' => $user->getAuthIdentifier(),
-            'lottery_game_match_id' => $lotteryGameMatch->id
+            'lottery_game_match_id' => $lotteryGameMatch->getId(),
         ]);
 
         return response()->json(['message' => $lotteryGameMatchUser]);
