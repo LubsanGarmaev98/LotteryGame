@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\Validator;
@@ -10,8 +12,6 @@ class LoginUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -27,7 +27,7 @@ class LoginUserRequest extends FormRequest
     {
         return [
             'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'min:8']
+            'password' => ['required', 'min:8'],
         ];
     }
 
@@ -36,7 +36,7 @@ class LoginUserRequest extends FormRequest
         throw new HttpResponseException(response()->json([
             'success'   => false,
             'message'   => 'Validation errors',
-            'data'      => $validator->errors()
+            'data'      => $validator->errors(),
         ]));
     }
 
@@ -44,7 +44,7 @@ class LoginUserRequest extends FormRequest
     {
         return [
             'email.required' => 'Email is required',
-            'password.required' => 'Password is required'
+            'password.required' => 'Password is required',
         ];
     }
 }

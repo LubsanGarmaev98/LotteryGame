@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
@@ -21,12 +23,12 @@ class UserController extends Controller
 
         $user = User::query()->create([
             'email' => $data['email'],
-            'password' => bcrypt($data['password'])
+            'password' => bcrypt($data['password']),
         ]);
 
         return response()->json([
             'data' => $user,
-            'result' => 'Success'
+            'result' => 'Success',
         ]);
     }
 
@@ -40,7 +42,7 @@ class UserController extends Controller
 
         return response()->json([
             'data'   => $users,
-            'result'    => 'Success'
+            'result'    => 'Success',
         ]);
     }
 
@@ -60,14 +62,14 @@ class UserController extends Controller
 
         if (empty($data) && $user->getAuthIdentifier() != $id) {
             return response()->json([
-                'error' => 'There is nothing to update or id don\'t match'
+                'error' => 'There is nothing to update or id don\'t match',
             ]);
         }
 
         if (!$user->isDirty()) {
             return response()->json([
                 'data'      => 'There is nothing to update',
-                'result'    => 'Success'
+                'result'    => 'Success',
             ]);
         }
 
@@ -76,7 +78,7 @@ class UserController extends Controller
 
         return response()->json([
             'data'      => $user,
-            'result'    => 'Success'
+            'result'    => 'Success',
         ]);
     }
 
@@ -92,7 +94,7 @@ class UserController extends Controller
         $user = auth()->user();
         if ($user->getAuthIdentifier() != $id) {
             return response()->json([
-                'error' => 'Id don\'t match'
+                'error' => 'Id don\'t match',
             ]);
         }
 
@@ -107,7 +109,7 @@ class UserController extends Controller
 
         return response()->json([
             'data' => 'Пользователь успешно удален',
-            'result'    => 'Success'
+            'result'    => 'Success',
         ]);
     }
 }

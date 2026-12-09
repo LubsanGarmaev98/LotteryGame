@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\LotteryGame;
@@ -12,7 +14,7 @@ class LotteryGameController extends Controller
         $lotteryGames = LotteryGame::with('getMatches')->get();
 
         return response()->json([
-            'data' => $lotteryGames
+            'data' => $lotteryGames,
         ]);
     }
 
@@ -22,19 +24,19 @@ class LotteryGameController extends Controller
         $lotteryGame = LotteryGame::query()->find($id);
         if (empty($lotteryGame)) {
             return response()->json([
-                'error' => 'Такой игры не существует!'
+                'error' => 'Такой игры не существует!',
             ], 401);
         }
 
         $lotteryGameMatches = $lotteryGame->getMatches()->get();
         if (empty($lotteryGameMatches)) {
             return response()->json([
-                'error' => 'Not found Lottery Game Match!'
+                'error' => 'Not found Lottery Game Match!',
             ], 401);
         }
 
         return response()->json([
-            'data'=> $lotteryGameMatches
+            'data'=> $lotteryGameMatches,
         ]);
     }
 }

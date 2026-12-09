@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreLotteryGameMatchRequest;
@@ -22,7 +24,7 @@ class LotteryGameMatchController extends Controller
         $game = LotteryGame::query()->find($data['game_id']);
         if (!empty($game)) {
             return response()->json([
-                'error' => 'Такой игры не существует!'
+                'error' => 'Такой игры не существует!',
             ], 401);
         }
 
@@ -30,11 +32,11 @@ class LotteryGameMatchController extends Controller
             'game_id'       => $game->id,
             'start_date'    => $data['date'],
             'start_time'    => $data['time'],
-            'is_finished'   => false
+            'is_finished'   => false,
         ]);
 
         return response()->json([
-            'message' => $lotteryGame
+            'message' => $lotteryGame,
         ]);
     }
 
@@ -50,13 +52,13 @@ class LotteryGameMatchController extends Controller
         $lotteryGameMatch = LotteryGameMatch::query()->find($id);
         if (empty($lotteryGameMatch)) {
             return response()->json([
-                'error' => 'LotteryGameMatch with ' . $id . ' not found'
+                'error' => 'LotteryGameMatch with ' . $id . ' not found',
             ]);
         }
 
-        if (!$lotteryGameMatch->is_finished) {
+        if ($lotteryGameMatch->is_finished) {
             return response()->json([
-                'error' => 'LotteryGameMatch with ' . $id . ' already finished'
+                'error' => 'LotteryGameMatch with ' . $id . ' already finished',
             ]);
         }
 
@@ -65,13 +67,13 @@ class LotteryGameMatchController extends Controller
             $lotteryGameMatch->save();
         } catch (\Exception $exception) {
             return response()->json([
-                'error' => $exception->getMessage()
+                'error' => $exception->getMessage(),
             ]);
         }
 
         return response()->json([
             'message'   => $lotteryGameMatch,
-            'result'    => 'Success'
+            'result'    => 'Success',
         ]);
     }
 }
